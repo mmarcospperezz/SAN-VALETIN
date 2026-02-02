@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💘</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff5f9e, #ffc3d9);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 450px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .yes {
+            background: #ff2e7a;
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: #444;
+            color: white;
+            position: absolute;
+        }
+
+        input, label {
+            width: 100%;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .heart {
+            font-size: 40px;
+            animation: latido 1s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Página 1 -->
+    <div class="page active" id="page1">
+        <h1>💘 ¿Quieres ser mi cita de San Valentín? 💘</h1>
+        <div class="heart">❤️</div>
+        <br><br>
+        <button class="yes" onclick="goToPage(2)">SÍ 💕</button>
+        <button class="no" id="noBtn">NO 💔</button>
+    </div>
+
+    <!-- Página 2 -->
+    <div class="page" id="page2">
+        <h2>💌 Datos de mi futura cita 💌</h2>
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="apellidos" placeholder="Apellidos" required>
+        <input type="tel" id="telefono" placeholder="Teléfono" required>        
+        <label>Ganas de besarme 😘: <span id="porcentaje1">50</span>%</label>
+        <input type="range" min="0" max="100" value="50" id="ganas1">
+        <label>Ganas de sexo 🥵: <span id="porcentaje2">50</span>%</label>
+        <input type="range" min="0" max="100" value="50" id="ganas2">
+
+        <br><br>
+        <button class="yes" onclick="mostrarResultado()">Enviar 💖</button>
+    </div>
+
+    <!-- Página 3 -->
+    <div class="page" id="page3">
+        <h2>💞 ¡Tenemos una cita! 💞</h2>
+        <p id="resultado"></p>
+        <div class="heart">❤️❤️❤️</div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        const range = document.getElementById("ganas");
+        const porcentaje = document.getElementById("porcentaje");
+
+        range.addEventListener("input", () => {
+            porcentaje.textContent = range.value;
+        });
+
+        function goToPage(num) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.getElementById("page" + num).classList.add("active");
+        }
+
+        function mostrarResultado() {
+            const nombre = document.getElementById("nombre").value;
+            const apellidos = document.getElementById("apellidos").value;
+            const telefono = document.getElementById("telefono").value;
+            const ganas1 = document.getElementById("ganas1").value;
+            const ganas2 = document.getElementById("ganas2").value;
+
+
+            if (!nombre || !apellidos || !telefono) {
+                alert("💔 Por favor, rellena todos los campos");
+                return;
+            }
+
+            const texto = `
+                💘 Querida/o ${nombre} ${apellidos}, 💘<br><br>
+                Este San Valentín será especial porque has aceptado ser mi cita 💕(aunque estes tan lejos).<br><br>
+                📞 Prometo no perder tu número (${telefono}) y videollamarte totalmente desnudo.<br><br>
+                😘 Tus ganas de besarme están al <strong>${ganas1}%, asi que habra que besarse todo lo que se necesite</strong>, 
+                lo cual es científica y <strong>POLITICAMENTE</strong> perfecto.<br><br>
+                🥵 Y con unas ganas de sexo del <strong>${ganas2}%</strong>, prepárate para una noche lujuriosa.<br><br>
+                💞 ¡Nos espera un San Valentín inolvidable! 💞
+                Gracias por aceptar mi invitacion ${nombre}, eres increible y la mejor novia del mundo. Te quiero muchisimo monete 💕🐒.
+            `;
+
+            document.getElementById("resultado").innerHTML = texto;
+            goToPage(3);
+        }
+    </script>
+
+</body>
+</html>
